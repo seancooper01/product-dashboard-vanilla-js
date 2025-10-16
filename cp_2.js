@@ -21,4 +21,28 @@ function fetchProductsThen() {
     }
 // Run Step 3
     fetchProductsThen();
+
+// Step 4
+async function fetchProductsAsync() {
+    try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error (`HTTP ${res.status}`);
+        const data = await res.json(); 
+
+        displayProducts(data);
+    } catch (err) {
+        handleError(err);
+    }
+}
+
+//placeholder so code runs with no errors
+function displayProducts(products) {
+    console.log(`[async] received products:` , Array.isArray(products) ? products.length : 0);
+}
+
+// reusable error handler
+function handleError(error) {
+    console.error (`An error occured:`, error?.message || error )
+}
+fetchProductsAsync(); 
 // Code goes here
