@@ -19,8 +19,6 @@ function fetchProductsThen() {
             console.error('Fetch error:', err?.message || err);
         });
     }
-// Run Step 3
-    fetchProductsThen();
 
 // Step 4
 async function fetchProductsAsync() {
@@ -40,11 +38,11 @@ async function fetchProductsAsync() {
 //     console.log(`[async] received products:` , Array.isArray(products) ? products.length : 0);
 // }
 
-// reusable error handler
+// reusable error handler - step 6
 function handleError(error) {
     console.log (`An error occured:`, error?.message || error )
 }
-fetchProductsAsync(); 
+
 
 // Step 5
 // Render products 
@@ -102,4 +100,8 @@ card.appendChild(info);
 container.appendChild(card);
 });
 }
+
+// Step 7
+fetchProductsThen();
+fetchProductsAsync();
 // Code goes here
