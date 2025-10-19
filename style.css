@@ -4,6 +4,8 @@
   box-sizing: border-box;
 }
 
+body {background: #f7f7f9;}
+
 header {
   background-color: black;
   color: white;
